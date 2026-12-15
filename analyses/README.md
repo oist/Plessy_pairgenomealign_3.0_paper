@@ -28,6 +28,17 @@ Results
   CHM13 with release 3.0.2: one directory per seed and replicate (`_cascade`:
   Intel nodes, otherwise AMD) with its execution trace and MultiQC tables, and
   `coverage.tsv`.
+  `coverage.tsv` counts the bases of each query genome covered by its
+  alignments to CHM13. Each line was computed from one `.maf.gz` alignment file
+  (read from standard input, as a path that starts with the run directory) with:
+
+      maf-swap "$maf" | maf-convert bed | sort -k1,1 -k2,2n |
+          bedtools merge -i - | awk '{s += $3-$2} END {print s}'
+
+  The pig genome is not in the INSDC databases: it comes from GigaDB
+  (doi:10.5524/102692, file `Jinhua_pig_T2T_v0.fa`, MD5 of the uncompressed
+  sequence 8e4c30cf253382abe7d102e97db4b2d1). The other genomes can be checked
+  against the `md5checksums.txt` file of their NCBI assembly directory.
 - `exons/`: Figure 6 and the negative control, human coding exons covered by
   alignments of the mouse genome: `tables/` (coverage per exon set and
   alignment), `gulhan2025/` (the Galaxy history and Figure 1B data of Gulhan et
